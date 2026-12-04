@@ -4,6 +4,10 @@
 
 ### Bug Fixes
 
+- [`result()`](https://future.futureverse.org/reference/result.html) on
+  a canceled and interrupted `MizuFuture` signaled a
+  `FutureInterruptError` instead of a `FutureCanceledError`.
+
 - Calling
   [`value()`](https://future.futureverse.org/reference/value.html) or
   [`result()`](https://future.futureverse.org/reference/result.html) on
