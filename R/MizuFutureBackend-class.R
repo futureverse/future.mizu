@@ -226,7 +226,7 @@ resolved.MizuFuture <- function(x, .signalEarly = TRUE, ...) {
 }
 
 
-#' @importFrom future result FutureError FutureInterruptError
+#' @importFrom future result FutureCanceledError FutureError FutureInterruptError
 #' @export
 result.MizuFuture <- function(future, ...) {
   debug <- isTRUE(getOption("future.debug"))
@@ -272,9 +272,13 @@ result.MizuFuture <- function(future, ...) {
       } else {
         event <- sprintf("was %s", if (state %in% "running") "canceled" else state)
       }
-      future[["state"]] <- "interrupted"
       msg <- sprintf("Future (%s) of class %s %s, while running on localhost (%s)", label, class(future)[1], event, conditionMessage(error))
-      result <- FutureInterruptError(msg, future = future)
+      if (state %in% "canceled") {
+        result <- FutureCanceledError(msg, future = future)
+      } else {
+        future[["state"]] <- "interrupted"
+        result <- FutureInterruptError(msg, future = future)
+      }
     } else {
       future[["state"]] <- "failed"
       msg <- sprintf("Failed to retrieve results from %s (%s). The mizu framework reports: %s", class(future)[1], label, conditionMessage(error))

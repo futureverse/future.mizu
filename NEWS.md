@@ -2,6 +2,9 @@
 
 ## Bug Fixes
 
+ * `result()` on a canceled and interrupted `MizuFuture` signaled a
+   `FutureInterruptError` instead of a `FutureCanceledError`.
+
  * Calling `value()` or `result()` on a `MizuFuture` that had already
    been collected and then canceled with `cancel()` failed with
    `mizu: task handle already collected`, instead of returning the

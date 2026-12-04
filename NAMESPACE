@@ -13,6 +13,7 @@ export(MizuFutureBackend)
 export(mizu_multisession)
 importFrom(future,
   FutureBackend,
+  FutureCanceledError,
   FutureError,
   FutureInterruptError,
   SequentialFutureBackend,
