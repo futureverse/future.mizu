@@ -4,6 +4,13 @@
 
 ### Bug Fixes
 
+- Work around a race condition in **mizu** where canceling a task that
+  was completing could cause
+  [`result()`](https://future.futureverse.org/reference/result.html) /
+  [`value()`](https://future.futureverse.org/reference/value.html) to
+  signal a plain `FutureError` (`mizu: task handle already collected`)
+  instead of a `FutureCanceledError`.
+
 - [`result()`](https://future.futureverse.org/reference/result.html) on
   a canceled and interrupted `MizuFuture` signaled a
   `FutureInterruptError` instead of a `FutureCanceledError`.
