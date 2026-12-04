@@ -266,7 +266,15 @@ result.MizuFuture <- function(future, ...) {
 
     label <- sQuoteLabel(future)
 
-    if (inherits(error, c("mizu_error_worker_died", "mizu_error_cancelled"))) {
+    ## WORKAROUND: When mizu_cancel(task) races with task completion, the
+    ## first mizu_collect(task) may signal a plain 'mizu_error' ("mizu: task
+    ## handle already collected") instead of 'mizu_error_cancelled'.
+    is_cancelled <- inherits(error, "mizu_error_cancelled") ||
+      (state %in% c("canceled", "interrupted") &&
+       inherits(error, "mizu_error") &&
+       grepl("task handle already collected", conditionMessage(error), fixed = TRUE))
+
+    if (inherits(error, "mizu_error_worker_died") || is_cancelled) {
       if (inherits(error, "mizu_error_worker_died")) {
         event <- sprintf("was terminated while %s", state)
       } else {
