@@ -28,3 +28,4 @@ already running on a worker cannot be interrupted, and runs to completion
 with its result being discarded.
 }
 
+\keyword{internal}

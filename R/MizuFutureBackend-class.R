@@ -21,6 +21,7 @@
 #' @importFrom parallelly availableCores
 #' @importFrom future FutureBackend FutureError SequentialFutureBackend
 #' @importFrom mizu mizu_pool
+#' @keywords internal
 #' @export
 MizuFutureBackend <- function(workers = availableCores(), ...) {
   if (is.function(workers)) workers <- workers()
