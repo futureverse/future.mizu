@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="index.html">future.mizu</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0-9002</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0-9003</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -90,9 +90,6 @@
 <div class="section level1">
 <div class="page-header"><h1 id="futuremizu-parallel-future-backend-using-mizu">future.mizu: Parallel Future Backend using ‘mizu’<a class="anchor" aria-label="anchor" href="#futuremizu-parallel-future-backend-using-mizu"></a>
 </h1></div>
-<blockquote>
-<p><strong>Note:</strong> This package is an early prototype under development.</p>
-</blockquote>
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
@@ -162,7 +159,7 @@
 <li><p>The workers always run on the local machine. For workers on other machines, or on a high-performance compute (HPC) cluster, use another future backend, e.g. <code>plan(cluster)</code> or <strong><a href="https://future.batchtools.futureverse.org" class="external-link">future.batchtools</a></strong>.</p></li>
 <li><p>At most 64 workers are supported by <strong>mizu</strong>.</p></li>
 <li><p>Data is passed via shared memory, which is limited in size. For instance, Docker containers default to only 64 MB of shared memory, which might not be enough when passing large objects.</p></li>
-<li><p>Cancelling a future is advisory. A future that is already running on a worker cannot be interrupted; it runs to completion and its result is discarded.</p></li>
+<li><p>Canceling a future is advisory. A future that is already running on a worker cannot be interrupted; it runs to completion and its result is discarded.</p></li>
 <li><p>Using a single worker, <code>plan(future.mizu::mizu_multisession, workers = 1)</code>, falls back to sequential processing in the current R process, unless the number of workers is protected by <code><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I()</a></code>, e.g. <code>workers = I(1)</code>.</p></li>
 </ul>
 </div>
