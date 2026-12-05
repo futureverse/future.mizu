@@ -6,8 +6,6 @@
 
 # future.mizu: Parallel Future Backend using 'mizu' 
 
-> **Note:** This package is an early prototype under development.
-
 ## Introduction
 
 The **[future.mizu]** package is a backend for the **[future]**
@@ -91,7 +89,7 @@ and macOS, and Win32 file mappings on Windows.
   instance, Docker containers default to only 64 MB of shared memory,
   which might not be enough when passing large objects.
 
-* Cancelling a future is advisory. A future that is already running
+* Canceling a future is advisory. A future that is already running
   on a worker cannot be interrupted; it runs to completion and its
   result is discarded.
 

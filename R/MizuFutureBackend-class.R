@@ -13,7 +13,7 @@
 #'
 #' @section Limitations:
 #' \pkg{mizu} workers always run on the local machine, and they communicate
-#' via shared memory. Cancelling a future is advisory: a future that is
+#' via shared memory. Canceling a future is advisory: a future that is
 #' already running on a worker cannot be interrupted, and runs to completion
 #' with its result being discarded.
 #'
