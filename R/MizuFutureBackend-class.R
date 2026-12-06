@@ -240,6 +240,7 @@ result.MizuFuture <- function(future, ...) {
   ## Has the result already been collected?
   result <- future[["result"]]
   if (!is.null(result)) {
+    result <- discardResultOfCanceledFuture(future, result)
     if (inherits(result, "FutureError")) stop(result)
     return(result)
   }
@@ -313,6 +314,9 @@ result.MizuFuture <- function(future, ...) {
   future[["result"]] <- result
   future[["state"]] <- "finished"
   remove_from_registry()
+
+  result <- discardResultOfCanceledFuture(future, result)
+  if (inherits(result, "FutureError")) stop(result)
 
   result
 }
