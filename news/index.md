@@ -4,6 +4,16 @@
 
 ### Bug Fixes
 
+- [`result()`](https://future.futureverse.org/reference/result.html) on
+  a canceled `MizuFuture` whose worker still produced a `FutureResult`
+  (e.g. `cancel(f, interrupt = FALSE)` or after already collecting the
+  result) returned the `FutureResult` instead of signaling a
+  `FutureCanceledError`.
+
+## Version 0.1.1
+
+### Bug Fixes
+
 - Work around a race condition in **mizu** where canceling a task that
   was completing could cause
   [`result()`](https://future.futureverse.org/reference/result.html) /
