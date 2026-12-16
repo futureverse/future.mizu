@@ -76,3 +76,4 @@ jobs:
         with:
           name: ${{ runner.os }}-${{ matrix.future.plan }}-results
           path: check
+          retention-days: 7
